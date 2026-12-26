@@ -1,9 +1,9 @@
-# Crystalfall 修改器 · 锁定版（Locked Edition）
+# Crystalfall 修改器 · Crystalfall Trainer
 
 [![release](https://img.shields.io/badge/release-v1.4-blue)](../../releases/latest)
 [![platform](https://img.shields.io/badge/platform-Windows%2010%2F11-lightgrey)](../../releases/latest)
 
-![界面预览](https://aka.doubaocdn.com/s/1FUBVtJssl)
+![界面预览](docs/preview.png)
 
 《Crystalfall》单机存档修改器（C# / WinForms，.NET Framework 4.x，单文件编译，无需安装运行时）。
 
