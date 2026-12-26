@@ -2,3 +2,7 @@ out/
 *.exe
 *.pdb
 *.bak_*
+build/
+qr_*.png
+shot-*.png
+preview-*.png
