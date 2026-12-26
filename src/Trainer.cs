@@ -165,9 +165,40 @@ namespace CrystalfallTrainer
         NumericUpDown numCrystals, numLevel, numTalent, numRed, numYellow, numBlue, numMaxLife, numLife, numMaxAether, numAether;
         CheckBox chkLock, chkTopMost;
 
+        // 加好友二维码：PNG 以 Base64 内联，程序不依赖任何外部文件。
+        static readonly string UnlockQrBase64 =
+            "iVBORw0KGgoAAAANSUhEUgAAALQAAAC0AQAAAAAVtjufAAAF2klEQVR4nNVXz28bRRT+dr2p60uxfSIFkVGcExdK6IFDxQ7qj0Sc" +
+            "uHGnPcCtNyKkskNL1Fii0h4BCbVCvXHiFlWIbpqY+NAq+QMCuLGlBAm1a1NUT7K7g96O17t2bCfXPkXr7Hj83rz3vve9N4bCKGmb" +
+            "I5eBV2f9qWFY2ZXQMAwBEw0gkuENm5Vkfd1mhQCABxMekMRC0KMLoDFWP5RwFA8VSaiUY0v/HdWY8U3kBO4dAujgEOo+gI/xJp0n" +
+            "cxgB1SBbJv2R/SGJjuw3mJHsx5qJPIAzyMPY8U5BGhy93dIS6x77/IXpPf17/0RxMxN/i/pd68nja3Kenmhn96+oyjwDFC8P6Ylo" +
+            "exrBsXYt/bGEP+jDWBvcL7eV4PcQfoZ5OaBnNXrYEMCOiq0c45cJcP29ZbDEpLqtVENlxHdURPmK4x/e4ADq65XyqPh7qfKBfPG+" +
+            "84QHAAP6Acz4SV5uekbj+vssOJPPnN/oxc3biYDTvfVEaVYo5A0gHwSRY9/9a2uveSjJqOMbx9RvrVJuV8U675wgbiQm2GmNfy3j" +
+            "9dfVbLm6sjnXAcJLKBfc0JljOj5KhyTBg6eG4omT6edwn4gWP+sCrXmE9VYrib9YhWq8JP0NBKIR52u0aLuCw2AFMsdgCWZOsosm" +
+            "bxP4Oqy6uG4zSKFsNkE/4jzGcqK4haLD5PJiC9PVupoDk7WrcdzgEWICIh6BCD6EjttoGa9/U7x48CPU0vkfsK0EDp7EQDURec8+" +
+            "+QfRz39+gVV4UL8SC+l4+qPjViz18KAhKcjPY/KFun5X5QLCa2m+kGU5L80LsqjgcR0lQsGcSYtJbe7aJbUV2bTztab9ejf41O7V" +
+            "r8JqFJ+rqxrDcYvokVo3YVkoYNHUPpVYyRKXsn6FdKJckMFDaxdYjvmBRFYX1yvj8WD17fRFvEH4SDwJMCOQy/ilondLKrhyAY6P" +
+            "XLPdXdn4yta84T+n4xtCai/EQaK3SI+hiurrzz3/bUD/71eVuvvYCfJbbyGn2jJQka18EwcecH2VyOVe/PtADJ27+F5GvYlTHBCL" +
+            "9P+zRgbtfbt59bCb2qU6mm3LmFc9C61OESFXA3FTSz8lNJG1G1C2+q9pXqYCU01l8lJvzsMNF3sthwE1Ac0/vsYb6aAvvZR/BG2l" +
+            "pkYSZ9QEpsoo4j59GRE/4G1OzzRfcIKsXyHfLRHjAV6A3U6hepkUZfGwPRA38KKhcdEuwkTRErR/At7ULLC8oPGmykU3dDjr5zo6" +
+            "UkdHZbL+egtnZb1Xp+DTtNDj7ZfwglihRXXk0YySJgJIepT2ywLVkaWHB4O54MxgE/ihVuFM9vmBFdxaJa4jfbRgqNsm6LZS65xP" +
+            "5h90SnJ5gXfasnbRZtOoiVYPD34vbnRUP4OHYu/XGsl8Mr/t4wVcqGvAHey3Ogch9jjp2cEzgo4HBGInojramTj/WCiC5lCyux/A" +
+            "yIm9iXxe4yjJcGGuAzcU6MjqZTvps/4gHpDxy8wsHxO3JvG24mASaIG5dcWTvIgkbtSPPK1/rF9TgAuTQ1gCZbjn4m473u5Gk7dB" +
+            "HjEp1iuM/JrAqyb5ZfRe4k5kiUl+WfGH/PZgzWt/d+HBmifz4c01mvO19PEwqo5E5v947lLD4sf3iAOJzbnO2eq24vMHYaj5Rw+L" +
+            "EVXTEs35QdqP1Ci/dPRmOQqWwIfMsG5q/rk1NK8mdskzuUxELG84NisQIaVzaTAqbkj7EmEjHo7VbS83Uj+dXWKTg7k1Z45NV2si" +
+            "7uOZuBESqM9OmLus1C/hf3Tuv8dfXrzyCw3X6rZnjLELyOXLc2hjZUOxQlUQER4zry6aREo03RVj1B2jH8vkC8JLLcANae4amkqj" +
+            "kXiAfiW8Hb1HxJLcI6Aq89LFBjrTd0LnPOnXFiI06EIJ+IF49HzMva9/r1TD4uv7RfBYvbTvBlvq38Pvg609x+6td79xdmdmuguq" +
+            "2T7dXXj0Ac1FPK2XDE2Y1CmTSwbRUBGC7pbH3SOG5VVZ/x9iTKAH+T8PkQAAAABJRU5ErkJggg==";
+
+        static Image LoadUnlockQr()
+        {
+            byte[] bytes = Convert.FromBase64String(UnlockQrBase64);
+            MemoryStream ms = new MemoryStream(bytes, false);
+            return Image.FromStream(ms);
+        }
+
         public MainForm()
         {
-            Text = "Crystalfall 修改器 v1.3（锁定版）";
+            Text = "Crystalfall 修改器 v1.4（锁定版）";
             ClientSize = new Size(537, 996);
             AutoScroll = true;
             FormBorderStyle = FormBorderStyle.FixedSingle;
@@ -345,21 +376,54 @@ namespace CrystalfallTrainer
             MakeLockedButton(gbTalent, 16, 14, 150, 26, "一键点亮全部天赋");
             MakeLabel(gbTalent, 176, 16, 310, 22, "未执行");
 
+            // ── 解锁入口：加好友二维码（纯展示，不含任何锁定功能的实现代码）──────
+            GroupBox gbUnlock = new GroupBox();
+            gbUnlock.Text = "解锁全部功能 / Unlock All Features";
+            gbUnlock.Bounds = new Rectangle(12, 1012, 496, 210);
+            Controls.Add(gbUnlock);
+
+            PictureBox picQr = new PictureBox();
+            picQr.Bounds = new Rectangle(14, 22, 180, 180);
+            picQr.SizeMode = PictureBoxSizeMode.Normal;
+            picQr.BackColor = Color.White;
+            picQr.Image = LoadUnlockQr();
+            gbUnlock.Controls.Add(picQr);
+
+            Label lblUnlock1 = new Label();
+            lblUnlock1.Bounds = new Rectangle(206, 28, 284, 26);
+            lblUnlock1.Text = "解锁全部功能可加好友";
+            lblUnlock1.Font = new Font("Microsoft YaHei UI", 12F, FontStyle.Bold);
+            lblUnlock1.ForeColor = Color.FromArgb(192, 0, 0);
+            gbUnlock.Controls.Add(lblUnlock1);
+
+            Label lblUnlock2 = new Label();
+            lblUnlock2.Bounds = new Rectangle(206, 60, 284, 40);
+            lblUnlock2.Text = "微信扫码添加好友，说明来意即可开通下方锁定功能。";
+            lblUnlock2.ForeColor = Color.DimGray;
+            gbUnlock.Controls.Add(lblUnlock2);
+
+            Label lblUnlock3 = new Label();
+            lblUnlock3.Bounds = new Rectangle(206, 106, 284, 44);
+            lblUnlock3.Text = "Scan the QR code to add me on WeChat.\r\nAsk for the full-feature build.";
+            lblUnlock3.ForeColor = Color.Gray;
+            lblUnlock3.Font = new Font("Microsoft YaHei UI", 8F);
+            gbUnlock.Controls.Add(lblUnlock3);
+
             lblHint = new Label();
-            lblHint.Bounds = new Rectangle(12, 1012, 496, 36);
+            lblHint.Bounds = new Rectangle(12, 1232, 496, 36);
             lblHint.Text = "锁定版说明：仅“货币与等级 / 属性 / 生命与以太 / 应用修改”可用；下方灰色功能区为锁定状态，点击无响应。";
             lblHint.ForeColor = Color.DimGray;
             Controls.Add(lblHint);
 
             lblFooter = new Label();
-            lblFooter.Bounds = new Rectangle(12, 1052, 496, 18);
+            lblFooter.Bounds = new Rectangle(12, 1272, 496, 18);
             lblFooter.Text = "仅用于离线单机模式 · 数值修改会写入当前存档";
             lblFooter.ForeColor = Color.DimGray;
             Controls.Add(lblFooter);
 
             lblEdition = new Label();
-            lblEdition.Bounds = new Rectangle(12, 1076, 496, 20);
-            lblEdition.Text = "版本：v1.3 锁定版（Locked Edition） · 仅开放红圈内功能";
+            lblEdition.Bounds = new Rectangle(12, 1296, 496, 20);
+            lblEdition.Text = "版本：v1.4 锁定版（Locked Edition） · 仅开放红圈内功能 · 底部可扫码解锁";
             lblEdition.ForeColor = Color.DimGray;
             Controls.Add(lblEdition);
         }
