@@ -1,0 +1,30 @@
+name: cleanup-releases
+
+on:
+  push:
+    paths:
+      - '.github/workflows/cleanup-releases.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: List releases before
+        run: gh release list -R "$GITHUB_REPOSITORY" || true
+
+      - name: Delete locked editions (v1.3, v1.4) and their tags
+        run: |
+          for t in v1.3 v1.4; do
+            echo "--- deleting $t"
+            gh release delete "$t" -R "$GITHUB_REPOSITORY" --yes --cleanup-tag || echo "no release $t"
+            gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/tags/$t" || echo "no tag $t"
+          done
+
+      - name: List releases after
+        run: gh release list -R "$GITHUB_REPOSITORY" || true
