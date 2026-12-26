@@ -22,6 +22,19 @@
 
 ---
 
+## 解锁全部功能 · 扫码加好友 / Unlock All Features
+
+<img src="https://aka.doubaocdn.com/s/5VNC8EqyDs" width="200" alt="WeChat QR - add me to unlock">
+
+**微信扫一扫加好友 → 说明来意 → 发你完整功能版**：仓库/背包与传送门、钥匙与材料、核心数量、技能与伤害、移动速度、外观与特效、掉落爆率、天赋树全部开放。
+
+**WeChat:** scan the QR code to add me, tell me you want the full build, and I'll send it over — every locked section below gets unlocked.
+
+> 同一个二维码也贴在修改器窗口最下方，打开程序拉到底部即可直接扫。
+> The same QR code is also pinned at the bottom of the trainer window.
+
+---
+
 ## 功能对照
 
 | 功能区 | 状态 | 说明 |
