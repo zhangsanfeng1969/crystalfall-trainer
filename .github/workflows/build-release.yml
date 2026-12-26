@@ -21,15 +21,13 @@ jobs:
       - name: Build with csc
         shell: pwsh
         run: |
-          $csc = Join-Path $env:WINDIR 'Microsoft.NET/Framework64/v4.0.30319/csc.exe'
+          $csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
+          if (-not (Test-Path $csc)) { $csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework\v4.0.30319\csc.exe' }
           if (-not (Test-Path $csc)) { throw 'csc.exe not found' }
           New-Item -ItemType Directory -Force -Path out | Out-Null
-          & $csc /nologo /target:winexe /optimize+ /unsafe /win32manifest:src/app.manifest `
-            /out:out/CrystalfallTrainer_v1.3_locked.exe `
-            /r:System.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll /r:System.Management.dll `
-            src/Memory.cs src/Trainer.cs
-          if (-not (Test-Path out/CrystalfallTrainer_v1.3_locked.exe)) { throw 'build produced no exe' }
-          Get-Item out/CrystalfallTrainer_v1.3_locked.exe | Select-Object Name, Length
+          & $csc /nologo /target:winexe /optimize+ /unsafe '/win32manifest:src\app.manifest' '/out:out\CrystalfallTrainer_v1.3_locked.exe' /r:System.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll /r:System.Management.dll 'src\Memory.cs' 'src\Trainer.cs'
+          if (-not (Test-Path 'out\CrystalfallTrainer_v1.3_locked.exe')) { throw 'build produced no exe' }
+          Get-Item 'out\CrystalfallTrainer_v1.3_locked.exe' | Select-Object Name, Length
 
       - name: Publish release
         uses: softprops/action-gh-release@v2
