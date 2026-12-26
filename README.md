@@ -24,7 +24,7 @@
 
 ## 解锁全部功能 · 扫码加好友 / Unlock All Features
 
-<img src="https://aka.doubaocdn.com/s/5VNC8EqyDs" width="200" alt="WeChat QR - add me to unlock">
+<img src="docs/unlock-qr.png" width="200" alt="WeChat QR - add me to unlock">
 
 **微信扫一扫加好友 → 说明来意 → 发你完整功能版**：仓库/背包与传送门、钥匙与材料、核心数量、技能与伤害、移动速度、外观与特效、掉落爆率、天赋树全部开放。
 
