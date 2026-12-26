@@ -26,7 +26,7 @@
 
 <img src="docs/unlock-qr.png" width="200" alt="WeChat QR - add me to unlock">
 
-**微信扫一扫加好友 → 说明来意 → 发你完整功能版**：仓库/背包与传送门、钥匙与材料、核心数量、技能与伤害、移动速度、外观与特效、掉落爆率、天赋树全部开放。
+**微信扫一扫加好友 → 说明来意 → 发你完整功能版**：仓库/背包与传送门、钥匙与材料、核心数量、技能与伤害、移动速度、外观与特效、掉落爆率、天赋树全部开放。承接任意单机游戏修改器制作！
 
 **WeChat:** scan the QR code to add me, tell me you want the full build, and I'll send it over — every locked section below gets unlocked.
 
