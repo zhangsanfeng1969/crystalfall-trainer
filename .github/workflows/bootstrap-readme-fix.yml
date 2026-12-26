@@ -1,0 +1,35 @@
+name: bootstrap-readme-fix
+
+on:
+  push:
+    paths:
+      - '.github/workflows/bootstrap-readme-fix.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Point README images at repo files
+        shell: pwsh
+        run: |
+          $p = 'README.md'
+          $c = Get-Content $p -Raw
+          $c = $c.Replace('https://aka.doubaocdn.com/s/5VNC8EqyDs', 'docs/unlock-qr.png')
+          $c = $c.Replace('https://aka.doubaocdn.com/s/1FUBVtJssl', 'docs/preview.png')
+          Set-Content -Path $p -Value $c -NoNewline -Encoding utf8
+          Select-String -Path $p -Pattern 'docs/unlock-qr.png|docs/preview.png' | ForEach-Object { $_.Line }
+          if (-not (Select-String -Path $p -Pattern 'docs/unlock-qr.png' -SimpleMatch)) { throw 'qr path not applied' }
+
+      - name: Commit README
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md
+          git commit -m 'docs: serve README images from repo instead of CDN'
+          git push
