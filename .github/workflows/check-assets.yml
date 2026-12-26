@@ -1,0 +1,21 @@
+name: check-assets
+
+on:
+  push:
+    paths:
+      - '.github/workflows/check-assets.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dump release assets
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release view v1.4 --repo "$GITHUB_REPOSITORY" --json tagName,name,assets --jq '{tag: .tagName, name: .name, assets: [.assets[] | {name: .name, size: .size}]}'
+          gh api "/repos/$GITHUB_REPOSITORY/releases/tags/v1.4" --jq '[.assets[] | {name, size, state, digest}]'
