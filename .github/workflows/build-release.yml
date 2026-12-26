@@ -33,13 +33,13 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.4
-          name: v1.4 锁定版 / Locked Edition
+          name: v1.4 免费版 / Free Edition
           fail_on_unmatched_files: true
           files: out\CrystalfallTrainer_v1.4_locked.exe
           body: |
-            **Crystalfall 修改器 v1.4 锁定版**（单文件，约 46 KB，需 .NET Framework 4.x，运行时以管理员身份启动）
+            **Crystalfall 修改器 v1.4**（单文件，约 46 KB，需 .NET Framework 4.x，运行时以管理员身份启动）
 
-            只开放界面红圈内功能：货币与等级、属性（力量/敏捷/智力）、生命与以太、应用修改。
+            只开放上半部分功能：货币与等级、属性（力量/敏捷/智力）、生命与以太、应用修改。
             下半部分（仓库/背包与传送门、钥匙与材料、核心数量、技能与伤害、移动速度、外观与特效、掉落爆率、天赋树）全部锁定为灰色占位，点击无响应。
             窗口最下方新增「解锁全部功能」栏：微信扫码加好友，说明来意即可开通下方全部锁定功能。
 
@@ -48,24 +48,11 @@ jobs:
 
             ---
 
-            **Crystalfall Trainer v1.4 — Locked Edition** (single exe, ~46 KB, .NET Framework 4.x, runs as administrator)
+            **Crystalfall Trainer v1.4** (single exe, ~46 KB, .NET Framework 4.x, runs as administrator)
 
-            Only the red-circled area is usable: Currency & Level, Attributes (Str/Agi/Int), Life & Aether, Apply Changes.
+            Only the upper-half features are usable: Currency & Level, Attributes (Str/Agi/Int), Life & Aether, Apply Changes.
             Everything below is locked as grey placeholders and does nothing when clicked.
             New at the very bottom: an "Unlock All Features" panel — scan the WeChat QR code to add me and ask for the full build.
 
             Steps: start the game and enter the world → run the exe (accept UAC) → click "Refresh / Reconnect" → edit values → click "Apply Changes".
             Use "Backup Save" before editing. Offline single-player saves only.
-
-      - name: Mirror preview image into repo
-        continue-on-error: true
-        shell: pwsh
-        run: |
-          if (Test-Path docs/preview.png) { Write-Host 'preview already mirrored'; exit 0 }
-          New-Item -ItemType Directory -Force -Path docs | Out-Null
-          Invoke-WebRequest -Uri 'https://aka.doubaocdn.com/s/1FUBVtJssl' -OutFile docs/preview.png -UseBasicParsing -TimeoutSec 120
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add docs/preview.png
-          git commit -m 'docs: mirror preview screenshot' | Out-Null
-          git push
