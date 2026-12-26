@@ -17,20 +17,20 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Fetch v1.4 source
+      - name: Fetch v1.4 docs
         shell: pwsh
         run: |
-          Invoke-WebRequest -Uri 'https://aka.doubaocdn.com/s/UiMyX4hOrt' -OutFile src/Trainer.cs -UseBasicParsing
-          Get-Item src/Trainer.cs | Select-Object Length
-          $hit = Select-String -Path src/Trainer.cs -Pattern 'UnlockQrBase64' -SimpleMatch
-          if (-not $hit) { throw 'downloaded file is not the v1.4 source' }
-          Write-Host ('UnlockQrBase64 occurrences: ' + $hit.Count)
+          Invoke-WebRequest -Uri 'https://aka.doubaocdn.com/s/7D7GyBuYYM' -OutFile README.md -UseBasicParsing
+          Invoke-WebRequest -Uri 'https://aka.doubaocdn.com/s/r8nMIsgenn' -OutFile build.bat -UseBasicParsing
+          Get-Item README.md, build.bat | Select-Object Name, Length
+          if (-not (Select-String -Path README.md -Pattern 'v1.4' -SimpleMatch)) { throw 'README is not the v1.4 one' }
+          if (-not (Select-String -Path build.bat -Pattern 'v1.4' -SimpleMatch)) { throw 'build.bat is not the v1.4 one' }
 
-      - name: Commit source
+      - name: Commit docs
         shell: pwsh
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add src/Trainer.cs
-          git commit -m 'src: v1.4 bottom WeChat unlock QR panel'
+          git add README.md build.bat
+          git commit -m 'docs: v1.4 README (CN/EN) with unlock QR section and build script'
           git push
