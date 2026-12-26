@@ -7,7 +7,7 @@
 
 《Crystalfall》单机存档修改器（C# / WinForms，.NET Framework 4.x，单文件编译，无需安装运行时）。
 
-**这一版只开放界面红圈内的功能**：货币与等级、属性（力量/敏捷/智力）、生命与以太、应用修改。
+**这一版只开放上半部分功能**：货币与等级、属性（力量/敏捷/智力）、生命与以太、应用修改。
 下半部分（仓库/背包与传送门、钥匙与材料数量、核心数量、技能与伤害、人物移动速度、外观与特效、掉落爆率、天赋树）**整体锁定，灰色显示、点击无响应**，程序内不含这些功能的实现代码。
 
 窗口最下方新增 **「解锁全部功能 / Unlock All Features」** 一栏：微信扫二维码加好友，说明来意即可开通下方全部锁定功能。
@@ -98,10 +98,10 @@ Notes:
 
 ## 关于源码 / About the source
 
-本仓库**只公开界面红圈内功能的实现**（进程连接、角色数据扫描、货币/等级/属性/生命与以太读写、属性公式接管、血蓝锁定、存档备份）。
+本仓库**只公开上半部分功能的实现**（进程连接、角色数据扫描、货币/等级/属性/生命与以太读写、属性公式接管、血蓝锁定、存档备份）。
 下半部分锁定功能在本仓库中只保留灰色占位控件（`MakeLockedBox` / `GroupBox.Enabled = false`），**没有任何实现代码**；底部二维码只是内联的 PNG 图片（`UnlockQrBase64`），同样不含锁定功能代码。因此任何人都能审阅、复现和重新编译出与本 Release 完全一致的 EXE。
 
-This repository publishes **only the implementation behind the red-circled area** (process attach, stat scanning, currency/level/attribute/life-aether R/W, attribute formula takeover, life locking, save backup).
+This repository publishes **only the implementation of the upper-half features** (process attach, stat scanning, currency/level/attribute/life-aether R/W, attribute formula takeover, life locking, save backup).
 Every locked section below is merely a grey placeholder control (`MakeLockedBox` / `GroupBox.Enabled = false`) with **no implementation code**; the QR code at the bottom is just an inlined PNG (`UnlockQrBase64`) and contains no locked-feature code either. The released EXE can be fully audited and rebuilt from this source.
 
 ```
