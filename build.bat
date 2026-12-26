@@ -1,7 +1,7 @@
 @echo off
 setlocal
 rem ---------------------------------------------------------------------------
-rem  Crystalfall Trainer - Locked Edition (v1.3)
+rem  Crystalfall Trainer - Locked Edition (v1.4)
 rem  Builds a single-file WinForms EXE with the csc that ships with Windows.
 rem ---------------------------------------------------------------------------
 set "CSC=%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
@@ -14,7 +14,7 @@ if not exist "%CSC%" (
 if not exist "out" mkdir "out"
 
 "%CSC%" /nologo /target:winexe /optimize+ /unsafe /win32manifest:"src\app.manifest" ^
-  /out:"out\CrystalfallTrainer_v1.3_locked.exe" ^
+  /out:"out\CrystalfallTrainer_v1.4_locked.exe" ^
   /r:System.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll /r:System.Management.dll ^
   "src\Memory.cs" "src\Trainer.cs"
 
@@ -23,5 +23,5 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-echo [ok] out\CrystalfallTrainer_v1.3_locked.exe
+echo [ok] out\CrystalfallTrainer_v1.4_locked.exe
 pause
