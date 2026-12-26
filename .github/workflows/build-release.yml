@@ -22,35 +22,37 @@ jobs:
         shell: pwsh
         run: |
           $csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
-          if (-not (Test-Path $csc)) { $csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework\v4.0.30319\csc.exe' }
           if (-not (Test-Path $csc)) { throw 'csc.exe not found' }
           New-Item -ItemType Directory -Force -Path out | Out-Null
-          & $csc /nologo /target:winexe /optimize+ /unsafe '/win32manifest:src\app.manifest' '/out:out\CrystalfallTrainer_v1.3_locked.exe' /r:System.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll /r:System.Management.dll 'src\Memory.cs' 'src\Trainer.cs'
-          if (-not (Test-Path 'out\CrystalfallTrainer_v1.3_locked.exe')) { throw 'build produced no exe' }
-          Get-Item 'out\CrystalfallTrainer_v1.3_locked.exe' | Select-Object Name, Length
+          & $csc /nologo /target:winexe /optimize+ /unsafe /win32manifest:src\app.manifest /out:out\CrystalfallTrainer_v1.4_locked.exe /r:System.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll /r:System.Management.dll src\Memory.cs src\Trainer.cs
+          if ($LASTEXITCODE -ne 0) { throw "csc failed with exit code $LASTEXITCODE" }
+          if (-not (Test-Path out\CrystalfallTrainer_v1.4_locked.exe)) { throw 'build produced no exe' }
+          Get-Item out\CrystalfallTrainer_v1.4_locked.exe | Select-Object Name, Length
 
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.3
-          name: v1.3 锁定版 / Locked Edition
+          tag_name: v1.4
+          name: v1.4 锁定版 / Locked Edition
           fail_on_unmatched_files: true
-          files: out/CrystalfallTrainer_v1.3_locked.exe
+          files: out\CrystalfallTrainer_v1.4_locked.exe
           body: |
-            **Crystalfall 修改器 v1.3 锁定版**（单文件，42 KB，需 .NET Framework 4.x，运行时以管理员身份启动）
+            **Crystalfall 修改器 v1.4 锁定版**（单文件，约 46 KB，需 .NET Framework 4.x，运行时以管理员身份启动）
 
             只开放界面红圈内功能：货币与等级、属性（力量/敏捷/智力）、生命与以太、应用修改。
             下半部分（仓库/背包与传送门、钥匙与材料、核心数量、技能与伤害、移动速度、外观与特效、掉落爆率、天赋树）全部锁定为灰色占位，点击无响应。
+            窗口最下方新增「解锁全部功能」栏：微信扫码加好友，说明来意即可开通下方全部锁定功能。
 
             使用步骤：先启动游戏并进入世界 → 运行本程序（UAC 选“是”）→ 点“刷新/重新连接” → 填数值 → 点“应用修改”。
             改数值前建议先点“备份存档”。仅用于离线单机存档。
 
             ---
 
-            **Crystalfall Trainer v1.3 — Locked Edition** (single exe, 42 KB, .NET Framework 4.x, runs as administrator)
+            **Crystalfall Trainer v1.4 — Locked Edition** (single exe, ~46 KB, .NET Framework 4.x, runs as administrator)
 
             Only the red-circled area is usable: Currency & Level, Attributes (Str/Agi/Int), Life & Aether, Apply Changes.
             Everything below is locked as grey placeholders and does nothing when clicked.
+            New at the very bottom: an "Unlock All Features" panel — scan the WeChat QR code to add me and ask for the full build.
 
             Steps: start the game and enter the world → run the exe (accept UAC) → click "Refresh / Reconnect" → edit values → click "Apply Changes".
             Use "Backup Save" before editing. Offline single-player saves only.
@@ -61,7 +63,7 @@ jobs:
         run: |
           if (Test-Path docs/preview.png) { Write-Host 'preview already mirrored'; exit 0 }
           New-Item -ItemType Directory -Force -Path docs | Out-Null
-          Invoke-WebRequest -Uri 'https://aka.doubaocdn.com/s/fUv8scfWsa' -OutFile docs/preview.png -UseBasicParsing
+          Invoke-WebRequest -Uri 'https://aka.doubaocdn.com/s/1FUBVtJssl' -OutFile docs/preview.png -UseBasicParsing -TimeoutSec 120
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add docs/preview.png
